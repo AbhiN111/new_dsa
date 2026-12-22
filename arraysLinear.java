@@ -15,7 +15,7 @@ public class arraysLinear {
             }
         }
         return -1;
-    }
+    } 
 
     //Q1.Majority Element-I(better)
     public static int majorityElement1(int arr[], int num){
@@ -33,6 +33,21 @@ public class arraysLinear {
         return -1;  
     }
 
+    //Q2.Kadane's Algorithm(brute)
+    public static int maxSubArray(int arr[], int num){
+        int maxi = Integer.MIN_VALUE;
+        for(int i =0; i<num; i++){
+            for(int j=i;j<num; j++){
+                int sum =0;
+                for(int k=i; k<=j; k++){
+                    sum += arr[k];
+                    maxi = Math.max(sum, maxi);
+                }
+            }
+        }
+        return maxi;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -46,12 +61,15 @@ public class arraysLinear {
             arr[i]= sc.nextInt();
         }
 
-        //Q1.Call to Majority Element-I(brute)
-        int result = majorityElement(arr, n);
-        System.out.println("Majority Element: " + result);
+        // //Q1.Call to Majority Element-I(brute)
+        // int result = majorityElement(arr, n);
+        // System.out.println("Majority Element: " + result);
+        // //Q1.Call to Majority Element-I(better)
+        // int res= majorityElement1(arr, n);
+        // System.out.println("Majority Element: " + res);
 
-        int res= majorityElement1(arr, n);
-        System.out.println("Majority Element: " + res);
+        //
+        System.out.println("Maximum Subarray Sum: " + maxSubArray(arr, n));
 
         sc.close();
     }
