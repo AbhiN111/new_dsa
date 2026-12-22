@@ -101,6 +101,23 @@ public class arraysLinear {
         return ls;
     }
 
+    public static List<Integer> majorityElementII1(int arr[], int n){
+        List<Integer> ls = new ArrayList<>();
+
+        HashMap<Integer, Integer> mpp= new HashMap<>();
+        int mm=(n/3) +1 ;
+        for(int i =0; i<n;i++){
+            mpp.put(arr[i], mpp.getOrDefault(arr[i], 0)+1);
+            if(mpp.get(arr[i])==mm){
+                ls.add(arr[i]);
+            }
+            if(ls.size()==2){
+                break;
+            }
+        }
+        return ls;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -128,9 +145,12 @@ public class arraysLinear {
         // //Q2.Kadane's Algorithm(optimal)
         // System.out.println("Maximum Subarray Sum: " + maxSubArray2(arr, n));
 
-        //Call to
+        //Call to Q3
         List<Integer> result = majorityElementII(arr, n);
+        //(brute)
         System.out.println("Majority Elements: " + result);
+        //better
+        System.out.println("Majority Elements: " + majorityElementII1(arr, n));
         sc.close();
     }
 }
