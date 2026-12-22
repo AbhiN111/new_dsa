@@ -61,6 +61,24 @@ public class arraysLinear {
         return maxi;
     }
 
+    public static int maxSubArray2(int arr[], int num){
+        int maxi= Integer.MIN_VALUE;
+        int sum=0;
+
+        for(int i=0; i<num; i++){
+            sum += arr[i];
+
+            if (sum>maxi){
+                maxi =sum;
+            }
+
+            if(sum<0){
+                sum=0;
+            }
+        }
+        return maxi;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -85,7 +103,8 @@ public class arraysLinear {
         System.out.println("Maximum Subarray Sum: " + maxSubArray(arr, n));
         //Q2.Kadane's Algorithm(better)
         System.out.println("Maximum Subarray Sum: " + maxSubArray1(arr, n));
-
+        //Q2.Kadane's Algorithm(optimal)
+        System.out.println("Maximum Subarray Sum: " + maxSubArray2(arr, n));
         sc.close();
     }
 }
