@@ -79,6 +79,28 @@ public class arraysLinear {
         return maxi;
     }
 
+    // Q3. Majority Element-II (Brute Force)
+    public static List<Integer> majorityElementII(int arr[], int n) {
+        List<Integer> ls = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (ls.size() == 0 || ls.get(0) != arr[i]) {
+                int cnt = 0;
+                for (int j = 0; j < n; j++) {
+                    if (arr[j] == arr[i]) {
+                        cnt++;
+                    }
+                }
+                if (cnt > n / 3) {
+                    ls.add(arr[i]);
+                }
+            }
+            if (ls.size() == 2) {
+                break;
+            }
+        }
+        return ls;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -99,12 +121,16 @@ public class arraysLinear {
         // int res= majorityElement1(arr, n);
         // System.out.println("Majority Element: " + res);
 
-        //Q2.Kadane's Algorithm(brute)
-        System.out.println("Maximum Subarray Sum: " + maxSubArray(arr, n));
-        //Q2.Kadane's Algorithm(better)
-        System.out.println("Maximum Subarray Sum: " + maxSubArray1(arr, n));
-        //Q2.Kadane's Algorithm(optimal)
-        System.out.println("Maximum Subarray Sum: " + maxSubArray2(arr, n));
+        // //Q2.Kadane's Algorithm(brute)
+        // System.out.println("Maximum Subarray Sum: " + maxSubArray(arr, n));
+        // //Q2.Kadane's Algorithm(better)
+        // System.out.println("Maximum Subarray Sum: " + maxSubArray1(arr, n));
+        // //Q2.Kadane's Algorithm(optimal)
+        // System.out.println("Maximum Subarray Sum: " + maxSubArray2(arr, n));
+
+        //Call to
+        List<Integer> result = majorityElementII(arr, n);
+        System.out.println("Majority Elements: " + result);
         sc.close();
     }
 }
