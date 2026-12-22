@@ -48,6 +48,19 @@ public class arraysLinear {
         return maxi;
     }
 
+    //Q2.Kadane's Algorithm(better)
+    public static int maxSubArray1(int arr[], int num){
+        int maxi = Integer.MIN_VALUE;
+        for(int i =0; i<num; i++){
+            int sum =0;
+            for(int j=i;j<num; j++){
+                sum += arr[j];
+                maxi = Math.max(sum, maxi);    
+            }
+        }
+        return maxi;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -68,8 +81,10 @@ public class arraysLinear {
         // int res= majorityElement1(arr, n);
         // System.out.println("Majority Element: " + res);
 
-        //
+        //Q2.Kadane's Algorithm(brute)
         System.out.println("Maximum Subarray Sum: " + maxSubArray(arr, n));
+        //Q2.Kadane's Algorithm(better)
+        System.out.println("Maximum Subarray Sum: " + maxSubArray1(arr, n));
 
         sc.close();
     }
