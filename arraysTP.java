@@ -89,6 +89,41 @@ public class arraysTP {
         return ans;
     }
 
+    //Q2.3 Sum(optimal)
+    public static List<List<Integer>> triplet2(int arr[], int n) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(arr);
+
+        for(int i =0; i<n ;i++){
+            if(i>0  && arr[i] == arr[i-1]) continue;
+            
+            int j = i+1;
+            int k = n-1;
+
+            while (j<k){
+                int sum = arr[i]+ arr[j]+ arr[k];
+                if(sum<0){
+                    j++;
+                }else if(sum>0){
+                    k--;
+                }else{
+                    List<Integer> temp = new ArrayList<>();
+                    temp.add(arr[i]);
+                    temp.add(arr[j]);
+                    temp.add(arr[k]);
+                    ans.add(temp);
+                    j++;
+                    k--;
+                    while(j<k && arr[j] == arr[j-1])
+                        j++;
+                    while(j<k && arr[k] == arr[k+1])
+                        k--;
+                }
+            }
+        }
+        return ans;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -101,6 +136,8 @@ public class arraysTP {
             arr[i]=sc.nextInt();
         }
 
+        
+
         // //Call to Q1. Sort an array of 0's 1's and 2's(better)
         // sortNum(arr, n);
         // System.out.println("Sorted array: " + Arrays.toString(arr));
@@ -112,6 +149,8 @@ public class arraysTP {
         System.out.println("Triplets: " + triplet(arr, n));
         //Call to Q2. 3 Sum(better)
         System.out.println("Triplets: " + triplet1(arr, n));
+
+        System.out.println("Triplets: " + triplet2(arr, n));
 
         sc.close();
     }
