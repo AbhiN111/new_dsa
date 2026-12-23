@@ -184,7 +184,7 @@ public class arraysTP {
         return ans;
     }
 
-    //Q4.4 Sum(brute)
+    //Q4.4 Sum(better)
     public static List<List<Integer>> fourSum1(int arr[], int n, int target){
         Set<List<Integer>> st= new HashSet<>();
 
@@ -203,6 +203,43 @@ public class arraysTP {
             }
         }
         List<List<Integer>> ans = new ArrayList<>(st);
+        return ans;
+    }
+
+    //Q4.4 Sum(Optimal)
+    public static List<List<Integer>> fourSum2(int arr[], int n, int target){
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(arr);
+
+        for(int i=0; i<n;i++){
+            for(int j=i+1;i<n;i++){
+
+                int k=j+1;
+                int l=n-1;
+
+                while (k<l){
+                    int sum = arr[i]+ arr[j]+ arr[k]+ arr[l];
+                    if(sum<0){
+                        k++;
+                    }else if(sum>0){
+                        l--;
+                    }else{
+                        List<Integer> temp = new ArrayList<>();
+                        temp.add(arr[i]);
+                        temp.add(arr[j]);
+                        temp.add(arr[k]);
+                        temp.add(arr[l]);
+                        ans.add(temp);
+                        j++;
+                        k--;
+                        while(k<l && arr[k] == arr[k-1])
+                            k++;
+                        while(k<l && arr[l] == arr[l+1])
+                            l--;
+                    }
+                }
+            }
+        }
         return ans;
     }
 
@@ -243,6 +280,8 @@ public class arraysTP {
         int target = sc.nextInt();
         System.out.println("Quadruplets: " + fourSum(arr, n, target));
         //Call to Q4. 4 sum(better)
+        System.out.println("Quadruplets: " + fourSum(arr, n, target));
+        //Call to Q4. 4 sum(optimal)
         System.out.println("Quadruplets: " + fourSum(arr, n, target));
 
         sc.close();
