@@ -124,6 +124,44 @@ public class arraysTP {
         return ans;
     }
 
+    //Q3.Next Permutation
+    public static void nextPermutation(int arr[], int n){
+        int ind=-1;
+
+        for(int i =n-2; i>=0;i--){
+            if(arr[i]<arr[i+1]){
+                ind=i;
+                break;
+            }
+        }
+
+        if(ind==-1){
+            reverse(arr, 0, n-1);
+            return;
+        }
+
+        for(int i=n-1; i>ind; i--){
+            if(arr[i]>arr[ind]){
+                int temp=arr[i];
+                arr[i]=arr[ind];
+                arr[ind]=temp;
+                break;
+            }
+        }
+        reverse(arr, ind+1, n-1);
+    }
+    //continue
+    public static void reverse(int arr[], int start, int end){
+        while(start<end){
+            int temp=arr[start];
+            arr[start]=arr[end];
+            arr[end]=temp;
+
+            start++;
+            end--;
+        }
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -145,12 +183,16 @@ public class arraysTP {
         // sortNum1(arr, n);
         // System.out.println("Sorted array: " + Arrays.toString(arr));
 
-        //Call to Q2. 3 Sum(brute)
-        System.out.println("Triplets: " + triplet(arr, n));
-        //Call to Q2. 3 Sum(better)
-        System.out.println("Triplets: " + triplet1(arr, n));
+        // //Call to Q2. 3 Sum(brute)
+        // System.out.println("Triplets: " + triplet(arr, n));
+        // //Call to Q2. 3 Sum(better)
+        // System.out.println("Triplets: " + triplet1(arr, n));
+        // //Call to Q2. 3 Sum(optimal)
+        // System.out.println("Triplets: " + triplet2(arr, n));
 
-        System.out.println("Triplets: " + triplet2(arr, n));
+        //Call to Q3. Next permutation
+        nextPermutation(arr, n);
+        System.out.println("Next Permutation: " + Arrays.toString(arr));
 
         sc.close();
     }
