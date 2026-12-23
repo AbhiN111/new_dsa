@@ -24,6 +24,32 @@ public class arraysTP {
         }
     }
 
+    //Q1. Sort an array of 0's 1's and 2's(optimal)
+    public static void sortNum1(int arr[], int n){
+        int low =0;
+        int mid=0;
+        int high=n-1;
+
+        while(mid<=high){
+            if(arr[mid]==0){
+                int temp = arr[low];
+                arr[low]= arr[mid];
+                arr[mid]=temp;
+                low++;
+                mid++;
+            }
+            else if(arr[mid]==1){
+                mid++;
+            }
+            else{
+                int temp=arr[mid];
+                arr[mid]=arr[high];
+                arr[high]=temp;
+                high--;
+            }
+        }
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -38,6 +64,9 @@ public class arraysTP {
 
         //Call to Q1. Sort an array of 0's 1's and 2's(better)
         sortNum(arr, n);
+        System.out.println("Sorted array: " + Arrays.toString(arr));
+        //Call to Q1. Sort an array of 0's 1's and 2's(optimal)
+        sortNum1(arr, n);
         System.out.println("Sorted array: " + Arrays.toString(arr));
 
         sc.close();
