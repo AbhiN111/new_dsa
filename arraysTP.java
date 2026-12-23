@@ -1,0 +1,45 @@
+import java.util.*;
+
+public class arraysTP {
+    //Q1. Sort an array of 0's 1's and 2's(better)
+    public static void sortNum(int arr[], int n){
+        int cnt1=0;
+        int cnt2=0;
+        int cnt3 =0;
+
+        for(int i =0; i<n;i++){
+            if(arr[i]==0) cnt1++;
+            if(arr[i]==1) cnt2++;
+            if(arr[i]==2) cnt3++;
+        }
+
+        for(int i=0; i<cnt1; i++){
+            arr[i]=0;
+        }
+        for(int i=cnt1; i<cnt1+cnt2; i++){
+            arr[i]=1;
+        }
+        for(int i=cnt1+cnt2; i<n; i++){
+            arr[i]=2;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the size of array: ");
+        int n= sc.nextInt();
+
+        System.out.print("Enter the elements of array: ");
+        int arr[] = new int[n];
+        for(int i =0; i<n; i++){
+            arr[i]=sc.nextInt();
+        }
+
+        //Call to Q1. Sort an array of 0's 1's and 2's(better)
+        sortNum(arr, n);
+        System.out.println("Sorted array: " + Arrays.toString(arr));
+
+        sc.close();
+    }
+}
