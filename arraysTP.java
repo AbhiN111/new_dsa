@@ -69,6 +69,26 @@ public class arraysTP {
         return ans;
     }
 
+    //Q2. 3 Sum(better)
+    public static List<List<Integer>> triplet1(int arr[], int n){
+        Set<List<Integer>> st= new HashSet<>();
+
+        for(int i =0; i<n; i++){
+            Set<Integer> hashset= new HashSet<>();
+            for(int j =i+1;j<n;j++){
+                int third = -(arr[i]+arr[j]);
+                if(hashset.contains(third)){
+                    List<Integer> temp = Arrays.asList(arr[i], arr[j], third);
+                    Collections.sort(temp);
+                    st.add(temp);
+                }
+                hashset.add(arr[j]);
+            }
+        }
+        List<List<Integer>> ans = new ArrayList<>(st);
+        return ans;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -90,6 +110,8 @@ public class arraysTP {
 
         //Call to Q2. 3 Sum(brute)
         System.out.println("Triplets: " + triplet(arr, n));
+        //Call to Q2. 3 Sum(better)
+        System.out.println("Triplets: " + triplet1(arr, n));
 
         sc.close();
     }
