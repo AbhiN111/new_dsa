@@ -50,6 +50,25 @@ public class arraysTP {
         }
     }
 
+    //Q2. 3 Sum(brute)
+    public static List<List<Integer>> triplet(int arr[], int n){
+        Set<List<Integer>> st= new HashSet<>();
+
+        for(int i =0; i<n; i++){
+            for(int j =i+1;j<n;j++){
+                for(int k=j+1;k<n;k++){
+                    if(arr[i]+arr[j]+arr[k]==0){
+                        List<Integer> temp= Arrays.asList(arr[i], arr[j],arr[k]);
+                        Collections.sort(temp);
+                        st.add(temp);
+                    }
+                }
+            }
+        }
+        List<List<Integer>> ans = new ArrayList<>(st);
+        return ans;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -62,12 +81,15 @@ public class arraysTP {
             arr[i]=sc.nextInt();
         }
 
-        //Call to Q1. Sort an array of 0's 1's and 2's(better)
-        sortNum(arr, n);
-        System.out.println("Sorted array: " + Arrays.toString(arr));
-        //Call to Q1. Sort an array of 0's 1's and 2's(optimal)
-        sortNum1(arr, n);
-        System.out.println("Sorted array: " + Arrays.toString(arr));
+        // //Call to Q1. Sort an array of 0's 1's and 2's(better)
+        // sortNum(arr, n);
+        // System.out.println("Sorted array: " + Arrays.toString(arr));
+        // //Call to Q1. Sort an array of 0's 1's and 2's(optimal)
+        // sortNum1(arr, n);
+        // System.out.println("Sorted array: " + Arrays.toString(arr));
+
+        //Call to Q2. 3 Sum(brute)
+        System.out.println("Triplets: " + triplet(arr, n));
 
         sc.close();
     }
