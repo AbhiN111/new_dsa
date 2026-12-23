@@ -162,6 +162,28 @@ public class arraysTP {
         }
     }
 
+    //Q4.4 Sum(brute)
+    public static List<List<Integer>> fourSum(int arr[], int n, int target){
+        Set<List<Integer>> st= new HashSet<>();
+
+        for(int i =0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                for(int k=j+1;k<n;k++){
+                    for(int l=k+1;l<n;l++){
+                        long sum=arr[i]+arr[j]+arr[k]+arr[l];
+                        if(sum==target){
+                            List<Integer> temp=Arrays.asList(arr[i], arr[j], arr[k], arr[l]);
+                            Collections.sort(temp);
+                            st.add(temp);
+                        }
+                    }
+                }
+            }
+        }
+        List<List<Integer>> ans = new ArrayList<>(st);
+        return ans;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -190,9 +212,14 @@ public class arraysTP {
         // //Call to Q2. 3 Sum(optimal)
         // System.out.println("Triplets: " + triplet2(arr, n));
 
-        //Call to Q3. Next permutation
-        nextPermutation(arr, n);
-        System.out.println("Next Permutation: " + Arrays.toString(arr));
+        // //Call to Q3. Next permutation
+        // nextPermutation(arr, n);
+        // System.out.println("Next Permutation: " + Arrays.toString(arr));
+
+        //Call to Q4. 4 sum(brute)
+        System.out.print("Enter target: ");
+        int target = sc.nextInt();
+        System.out.println("Quadruplets: " + fourSum(arr, n, target));
 
         sc.close();
     }
