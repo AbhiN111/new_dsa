@@ -184,6 +184,28 @@ public class arraysTP {
         return ans;
     }
 
+    //Q4.4 Sum(brute)
+    public static List<List<Integer>> fourSum1(int arr[], int n, int target){
+        Set<List<Integer>> st= new HashSet<>();
+
+        for(int i =0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                Set<Integer> hashset= new HashSet<>();
+                for(int k=j+1;k<n;k++){
+                     int last = target-(arr[i]+arr[j]+arr[k]);
+                    if(hashset.contains(last)){
+                        List<Integer> temp = Arrays.asList(arr[i], arr[j],arr[k], last);
+                        Collections.sort(temp);
+                        st.add(temp);
+                    }
+                    hashset.add(arr[k]);  
+                }
+            }
+        }
+        List<List<Integer>> ans = new ArrayList<>(st);
+        return ans;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -219,6 +241,8 @@ public class arraysTP {
         //Call to Q4. 4 sum(brute)
         System.out.print("Enter target: ");
         int target = sc.nextInt();
+        System.out.println("Quadruplets: " + fourSum(arr, n, target));
+        //Call to Q4. 4 sum(better)
         System.out.println("Quadruplets: " + fourSum(arr, n, target));
 
         sc.close();
