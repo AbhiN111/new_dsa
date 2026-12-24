@@ -299,7 +299,7 @@ public class arraysTP {
         Arrays.sort(arr2);
     }
 
-    //Q6.Trapping Rainwater(brute)
+    //Q6.Trapping Rainwater
     public static int trap(int arr[], int n){
         int total=0;
 
@@ -386,7 +386,7 @@ public class arraysTP {
         // System.out.println("First array: " + Arrays.toString(arr));
         // System.out.println("Second array: " + Arrays.toString(arr2));
 
-        //Q6.Trapping rainwater(brute)
+        //Q6.Trapping rainwater
         System.out.println("Trapped Rainwater: " + trap(arr, n));
 
         sc.close();
