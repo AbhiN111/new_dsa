@@ -243,6 +243,43 @@ public class arraysTP {
         return ans;
     }
 
+    //Q5.Merge two sorted arrays without extra space(brute)
+    public static void merge(int arr[], int n, int m, int arr2[]){
+        int left=0;
+        int right=0;
+        int ind=0;
+        int arr3[]= new int[n+m];
+
+        while(left<n && right<m){
+            if(arr[left]<=arr2[right]){
+                arr3[ind]=arr[left];
+                ind++;
+                left++;
+            }else{
+                arr3[ind]=arr2[right];
+                ind++;
+                right++;
+            }
+        }
+
+        while(left<n){
+            arr3[ind++]=arr[left++];
+        }
+
+        while(right<m){
+            arr3[ind++]=arr2[right++];
+        }
+
+        for(int i =0;i<n+m;i++){
+            if(i<n){
+                arr[i]=arr3[i];
+            }else{
+                arr2[i-n]=arr3[i];
+            }
+        }
+    }
+
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -275,14 +312,28 @@ public class arraysTP {
         // nextPermutation(arr, n);
         // System.out.println("Next Permutation: " + Arrays.toString(arr));
 
-        //Call to Q4. 4 sum(brute)
-        System.out.print("Enter target: ");
-        int target = sc.nextInt();
-        System.out.println("Quadruplets: " + fourSum(arr, n, target));
-        //Call to Q4. 4 sum(better)
-        System.out.println("Quadruplets: " + fourSum(arr, n, target));
-        //Call to Q4. 4 sum(optimal)
-        System.out.println("Quadruplets: " + fourSum(arr, n, target));
+        // //Call to Q4. 4 sum(brute)
+        // System.out.print("Enter target: ");
+        // int target = sc.nextInt();
+        // System.out.println("Quadruplets: " + fourSum(arr, n, target));
+        // //Call to Q4. 4 sum(better)
+        // System.out.println("Quadruplets: " + fourSum(arr, n, target));
+        // //Call to Q4. 4 sum(optimal)
+        // System.out.println("Quadruplets: " + fourSum(arr, n, target));
+
+        //Call to Q5.
+        System.out.print("Enter size of second array: ");
+        int m = sc.nextInt();
+
+        int arr2[] = new int[m];
+        System.out.print("Enter second sorted array:");
+        for (int i = 0; i < m; i++) {
+            arr2[i] = sc.nextInt();
+        }
+
+        merge(arr, n, m, arr2);
+        System.out.println("First array: " + Arrays.toString(arr));
+        System.out.println("Second array: " + Arrays.toString(arr2));
 
         sc.close();
     }
