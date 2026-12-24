@@ -279,6 +279,26 @@ public class arraysTP {
         }
     }
 
+    //Q5.Merge two sorted arrays without extra space(better)
+    public static void merge1(int arr[], int n, int m, int arr2[]){
+        int left=n-1;
+        int right=0;
+
+        while(left>=0 && right<m){
+            if(arr[left]>arr2[right]){
+                int temp= arr[left];
+                arr[left]=arr2[right];
+                arr2[right]=temp;
+                left--;
+                right++;
+            }else{
+                break;
+            }
+        }
+        Arrays.sort(arr);
+        Arrays.sort(arr2);
+    }
+
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -321,7 +341,7 @@ public class arraysTP {
         // //Call to Q4. 4 sum(optimal)
         // System.out.println("Quadruplets: " + fourSum(arr, n, target));
 
-        //Call to Q5.
+        //Call to Q5.Merge two sorted arrays without extra space(brute)
         System.out.print("Enter size of second array: ");
         int m = sc.nextInt();
 
@@ -332,6 +352,10 @@ public class arraysTP {
         }
 
         merge(arr, n, m, arr2);
+        System.out.println("First array: " + Arrays.toString(arr));
+        System.out.println("Second array: " + Arrays.toString(arr2));
+        //Call to Q5.Merge two sorted arrays without extra space(better)
+        merge1(arr, n, m, arr2);
         System.out.println("First array: " + Arrays.toString(arr));
         System.out.println("Second array: " + Arrays.toString(arr2));
 
