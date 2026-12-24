@@ -299,6 +299,33 @@ public class arraysTP {
         Arrays.sort(arr2);
     }
 
+    //Q6.Trapping Rainwater(brute)
+    public static int trap(int arr[], int n){
+        int total=0;
+
+        int prefixMax[]=new int[n];
+        int suffixMax[]=new int[n];
+
+        prefixMax[0]=arr[0];
+        for(int i=1;i<n;i++){
+            prefixMax[i] = Math.max(prefixMax[i - 1], arr[i]);
+        }
+
+        suffixMax[n-1]=arr[n-1];
+        for(int i=n-2;i>0;i--){
+            suffixMax[i] = Math.max(suffixMax[i + 1], arr[i]);
+        }
+
+        for(int i=0;i<n;i++){
+            int leftMax=prefixMax[i];
+            int rightMax= suffixMax[i];
+            if(arr[i]<leftMax && arr[i]<rightMax){
+                total += Math.min(leftMax, rightMax)-arr[i];
+            }
+        }
+        return total;
+    }
+
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -341,23 +368,26 @@ public class arraysTP {
         // //Call to Q4. 4 sum(optimal)
         // System.out.println("Quadruplets: " + fourSum(arr, n, target));
 
-        //Call to Q5.Merge two sorted arrays without extra space(brute)
-        System.out.print("Enter size of second array: ");
-        int m = sc.nextInt();
+        // //Call to Q5.Merge two sorted arrays without extra space(brute)
+        // System.out.print("Enter size of second array: ");
+        // int m = sc.nextInt();
 
-        int arr2[] = new int[m];
-        System.out.print("Enter second sorted array:");
-        for (int i = 0; i < m; i++) {
-            arr2[i] = sc.nextInt();
-        }
+        // int arr2[] = new int[m];
+        // System.out.print("Enter second sorted array:");
+        // for (int i = 0; i < m; i++) {
+        //     arr2[i] = sc.nextInt();
+        // }
 
-        merge(arr, n, m, arr2);
-        System.out.println("First array: " + Arrays.toString(arr));
-        System.out.println("Second array: " + Arrays.toString(arr2));
-        //Call to Q5.Merge two sorted arrays without extra space(better)
-        merge1(arr, n, m, arr2);
-        System.out.println("First array: " + Arrays.toString(arr));
-        System.out.println("Second array: " + Arrays.toString(arr2));
+        // merge(arr, n, m, arr2);
+        // System.out.println("First array: " + Arrays.toString(arr));
+        // System.out.println("Second array: " + Arrays.toString(arr2));
+        // //Call to Q5.Merge two sorted arrays without extra space(better)
+        // merge1(arr, n, m, arr2);
+        // System.out.println("First array: " + Arrays.toString(arr));
+        // System.out.println("Second array: " + Arrays.toString(arr2));
+
+        //Q6.Trapping rainwater(brute)
+        System.out.println("Trapped Rainwater: " + trap(arr, n));
 
         sc.close();
     }
