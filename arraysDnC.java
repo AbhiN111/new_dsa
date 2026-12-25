@@ -3,7 +3,7 @@ import java.util.*;
 public class arraysDnC {
     //Q1.Count Inversions(Brute)
     public static long numberOfInversions(int arr[], int n){
-        int cnt=0;
+        long cnt=0;
         for(int i=0;i<n;i++){
             for(int j= i+1;j<n;j++){
                 if(arr[i]>arr[j]){
@@ -16,7 +16,7 @@ public class arraysDnC {
 
     //Q2.Reverse pairs(brute)
     public static long reversePairs(int arr[], int n){
-        int cnt=0;
+        long cnt=0;
         for(int i=0;i<n;i++){
             for(int j= i+1;j<n;j++){
                 if(arr[i]>2*arr[j]){
