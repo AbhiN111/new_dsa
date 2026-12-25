@@ -16,6 +16,28 @@ public class hashing {
         return new int[]{-1,-1};
     }
 
+    //Q2.Longest Consecutive Sequence in an Array
+    public static int longestConsecutive(int[] arr, int n) {
+        if(n==0) return 0;
+        HashSet<Integer> st = new HashSet<>();
+        int longest=1;
+        for(int i=0;i<n ;i++){
+            st.add(arr[i]);
+        }
+        for (int it : st) {
+            if (!st.contains(it - 1)) {
+                int cnt = 1;
+                int x = it;
+                while (st.contains(x + 1)) {
+                    x = x + 1;
+                    cnt++;
+                }
+                longest = Math.max(longest, cnt);
+            }
+        }
+        return longest;
+    }
+
     public static void main(String[] args) {
         Scanner sc= new Scanner(System.in);
 
@@ -28,11 +50,13 @@ public class hashing {
             arr[i]=sc.nextInt();
         }
 
-        System.out.println("Enter the target value: ");
-        int target = sc.nextInt();
+        // //Call to Q1.2 Sum
+        // System.out.println("Enter the target value: ");
+        // int target = sc.nextInt();
+        // int[] result =twoSum(arr, n,target);
+        // System.out.println("Indices: " + Arrays.toString(result));
 
-        int[] result =twoSum(arr, n,target);
-
-        System.out.println("Indices: " + Arrays.toString(result));
+        //Call to Q2.Longest Consecutive Sequence in an Array
+        System.out.println("Longest Consecutive Sequence: " + longestConsecutive(arr,n));
     }
 }
