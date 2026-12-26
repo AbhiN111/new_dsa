@@ -43,15 +43,13 @@ public class hashing {
         int len =0;
 
         for(int i=0;i<n;i++){
+            long sum=0;
             for(int j=i;j<n;j++){
-                int sum=0;
-                for(int k=i;k<=j;k++){
-                    sum += arr[k];
-                }
+                sum += arr[j];
                 if(sum==target){
-                        len=Math.max(len, j-i+1);
-                }
-            }
+                    len=Math.max(len, j-i+1);
+                }  
+            } 
         }
         return len;
     }
