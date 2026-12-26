@@ -54,7 +54,7 @@ public class hashing {
         return len;
     }
 
-
+    //Q3.Longest subarray with sum K(better)
     public static int longestSubarray1(int arr[], int n, int target){
         Map<Long, Integer> preSumMap= new HashMap<>();
         int maxLen=0;
@@ -80,6 +80,27 @@ public class hashing {
         return maxLen;
     }
 
+    //Q3.Longest subarray with sum K(optimal)
+    public static int longestSubarray2(int arr[], int n, int target){
+        int maxLen=0;
+        int left=0;
+        int right=0;
+        int sum=arr[0];
+
+        while(right<n){
+            while(left<=right && sum>target){
+                sum-=arr[left];
+                left++;
+            }
+            if(sum==target){
+                maxLen=Math.max(maxLen, right-left+1);
+            }
+            right++;
+            if(right<n) sum+=arr[right];
+        }
+        return maxLen;
+    }
+
     public static void main(String[] args) {
         Scanner sc= new Scanner(System.in);
 
@@ -92,9 +113,10 @@ public class hashing {
             arr[i]=sc.nextInt();
         }
 
-        // //Call to Q1.2 Sum
         System.out.println("Enter the target value: ");
         int target = sc.nextInt();
+
+        // //Call to Q1.2 Sum 
         // int[] result =twoSum(arr, n,target);
         // System.out.println("Indices: " + Arrays.toString(result));
 
@@ -105,5 +127,7 @@ public class hashing {
         System.out.println("Length of longest subarray is: " + longestSubarray(arr, n, target));
         //Call to Q3.Longest subarray with sum K(better)
         System.out.println("Longest Subarray Length: " + longestSubarray1(arr, n, target));
+        //Call to Q3.Longest subarray with sum K(optimal)
+        System.out.println("Longest Subarray Length: " + longestSubarray2(arr, n, target));
     }
 }
