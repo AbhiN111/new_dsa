@@ -38,6 +38,25 @@ public class hashing {
         return longest;
     }
 
+    //Q3.Longest subarray with sum K(brute)
+    public static int longestSubarray(int arr[], int n, int target){
+        int len =0;
+
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                int sum=0;
+                for(int k=i;k<=j;k++){
+                    sum += arr[k];
+                }
+                if(sum==target){
+                        len=Math.max(len, j-i+1);
+                }
+            }
+        }
+        return len;
+    }
+
+
     public static void main(String[] args) {
         Scanner sc= new Scanner(System.in);
 
@@ -51,12 +70,15 @@ public class hashing {
         }
 
         // //Call to Q1.2 Sum
-        // System.out.println("Enter the target value: ");
-        // int target = sc.nextInt();
+        System.out.println("Enter the target value: ");
+        int target = sc.nextInt();
         // int[] result =twoSum(arr, n,target);
         // System.out.println("Indices: " + Arrays.toString(result));
 
         //Call to Q2.Longest Consecutive Sequence in an Array
         System.out.println("Longest Consecutive Sequence: " + longestConsecutive(arr,n));
+
+        //Call to Q3.Longest subarray with sum K(brute)
+        System.out.println("Length of longest subarray is: " + longestSubarray(arr, n, target));
     }
 }
