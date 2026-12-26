@@ -55,6 +55,31 @@ public class hashing {
     }
 
 
+    public static int longestSubarray1(int arr[], int n, int target){
+        Map<Long, Integer> preSumMap= new HashMap<>();
+        int maxLen=0;
+        long sum=0;
+
+        for(int i=0; i<n; i++){
+            sum+=arr[i];
+            if(sum==target){
+                maxLen=Math.max(maxLen, i+1);
+
+            }
+
+            long rem = sum-target;
+            if(preSumMap.containsKey(rem)){
+                int len = i-preSumMap.get(rem);
+                maxLen=Math.max(maxLen, len);
+            }
+
+            if(!preSumMap.containsKey(sum)){
+                preSumMap.put(sum, i);
+            }
+        }
+        return maxLen;
+    }
+
     public static void main(String[] args) {
         Scanner sc= new Scanner(System.in);
 
@@ -73,10 +98,12 @@ public class hashing {
         // int[] result =twoSum(arr, n,target);
         // System.out.println("Indices: " + Arrays.toString(result));
 
-        //Call to Q2.Longest Consecutive Sequence in an Array
-        System.out.println("Longest Consecutive Sequence: " + longestConsecutive(arr,n));
+        // //Call to Q2.Longest Consecutive Sequence in an Array
+        // System.out.println("Longest Consecutive Sequence: " + longestConsecutive(arr,n));
 
         //Call to Q3.Longest subarray with sum K(brute)
         System.out.println("Length of longest subarray is: " + longestSubarray(arr, n, target));
+        //Call to Q3.Longest subarray with sum K(better)
+        System.out.println("Longest Subarray Length: " + longestSubarray1(arr, n, target));
     }
 }
