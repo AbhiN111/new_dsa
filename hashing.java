@@ -101,6 +101,27 @@ public class hashing {
         return maxLen;
     }
 
+    //Q4.Count subarrays with given sum(brute)
+    public static int subarraySum(int arr[], int n, int target){
+        int cnt=0;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                int sum =0;
+                for(int k=i;k<=j;k++){
+                    sum+=arr[k];
+                }
+                if(sum==target){
+                    cnt++;
+                }
+            }
+        }
+        return cnt;
+    }
+
+    //Q4.Count subarrays with given sum(better)
+
+    //Q4.Count subarrays with given sum(optimal)
+
     public static void main(String[] args) {
         Scanner sc= new Scanner(System.in);
 
@@ -123,11 +144,15 @@ public class hashing {
         // //Call to Q2.Longest Consecutive Sequence in an Array
         // System.out.println("Longest Consecutive Sequence: " + longestConsecutive(arr,n));
 
-        //Call to Q3.Longest subarray with sum K(brute)
-        System.out.println("Length of longest subarray is: " + longestSubarray(arr, n, target));
-        //Call to Q3.Longest subarray with sum K(better)
-        System.out.println("Longest Subarray Length: " + longestSubarray1(arr, n, target));
-        //Call to Q3.Longest subarray with sum K(optimal)
-        System.out.println("Longest Subarray Length: " + longestSubarray2(arr, n, target));
+        // //Call to Q3.Longest subarray with sum K(brute)
+        // System.out.println("Length of longest subarray is: " + longestSubarray(arr, n, target));
+        // //Call to Q3.Longest subarray with sum K(better)
+        // System.out.println("Longest Subarray Length: " + longestSubarray1(arr, n, target));
+        // //Call to Q3.Longest subarray with sum K(optimal)
+        // System.out.println("Longest Subarray Length: " + longestSubarray2(arr, n, target));
+
+
+        //Call to Q4
+        System.out.println("Number of Subarrays: " + subarraySum(arr, n, target));
     }
 }
