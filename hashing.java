@@ -119,6 +119,20 @@ public class hashing {
     }
 
     //Q4.Count subarrays with given sum(better)
+    public static int subarraySum2(int arr[], int n, int target){
+        int cnt=0;
+        for(int i=0;i<n;i++){
+            int sum =0;
+            for(int j=i;j<n;j++){
+                sum+=arr[j];
+                if(sum==target){
+                    cnt++;
+                }
+            }
+        }
+        return cnt;
+    }
+
 
     //Q4.Count subarrays with given sum(optimal)
 
@@ -152,7 +166,9 @@ public class hashing {
         // System.out.println("Longest Subarray Length: " + longestSubarray2(arr, n, target));
 
 
-        //Call to Q4
+        //Call to Q4.Count subarrays with given sum(brute)
+        System.out.println("Number of Subarrays: " + subarraySum(arr, n, target));
+        //Call to Q4.Count subarrays with given sum(better)
         System.out.println("Number of Subarrays: " + subarraySum(arr, n, target));
     }
 }
