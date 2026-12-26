@@ -12,7 +12,7 @@ public class BS {
         return -1;
     }
 
-    //Q1Call to Q1.Find peak element(optimal)
+    //Q1.Call to Q1.Find peak element(optimal)
     public static int peakElement1(int arr[],int n){
         if(n==1) return 0;
         if(arr[0]>arr[1]) return 0;
@@ -31,6 +31,28 @@ public class BS {
         return -1;
     }
 
+    //Q2.Find minimum in Rotated Sorted Array
+    public static int findMin(int arr[], int n){
+        int low=0;
+        int high =n-1;
+        int ans= Integer.MAX_VALUE;
+        while(low<=high){
+            int mid =(low+high)/2;
+            if(arr[low]<=arr[high]){
+                ans=Math.min(ans,arr[low]);
+                break;
+            }
+            if(arr[low]<=arr[mid]){
+                ans=Math.min(ans,arr[low]);
+                low=mid+1;
+            }else{
+                ans=Math.min(ans,arr[mid]);
+                high=mid-1;
+            }
+        }
+        return ans;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -43,9 +65,13 @@ public class BS {
             arr[i]=sc.nextInt();
         }
 
-        //Call to Q1.Find peak element(brute)
-        System.out.println("Peak element is: " + peakElement(arr, n));
-        //Call to Q1.Find peak element(optimal)
-        System.out.println("Peak element is: " + peakElement(arr, n));
+        // //Call to Q1.Find peak element(brute)
+        // System.out.println("Peak element is: " + peakElement(arr, n));
+        // //Call to Q1.Find peak element(optimal)
+        // System.out.println("Peak element is: " + peakElement(arr, n));
+
+        //Q2.Find minimum in Rotated Sorted Array
+        System.out.println("Minimum element in the rotated array is: " + findMin(arr, n));
+
     }
 }
