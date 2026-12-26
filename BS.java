@@ -12,6 +12,25 @@ public class BS {
         return -1;
     }
 
+    //Q1Call to Q1.Find peak element(optimal)
+    public static int peakElement1(int arr[],int n){
+        if(n==1) return 0;
+        if(arr[0]>arr[1]) return 0;
+        if(arr[n-1]>arr[n-2]) return n-1;
+        int low=1, high=n-2;
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(arr[mid]>arr[mid+1] &&arr[mid]>arr[mid-1]){
+                return mid;
+            }else if(arr[mid]>arr[mid-1]){
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+        }
+        return -1;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -25,6 +44,8 @@ public class BS {
         }
 
         //Call to Q1.Find peak element(brute)
+        System.out.println("Peak element is: " + peakElement(arr, n));
+        //Call to Q1.Find peak element(optimal)
         System.out.println("Peak element is: " + peakElement(arr, n));
     }
 }
