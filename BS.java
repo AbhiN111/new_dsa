@@ -120,19 +120,49 @@ public class BS {
             }
         }
         return -1;
-    }    
+    }  
+    
+    //Q5.Search in 2D matrix - II(better)
+    public static int[] search(int mat[][], int n, int target){
+        for(int i=0;i<n;i++){
+            int ind= bs(mat[i], target);
+
+            if(ind!=-1){
+                return new int[]{i, ind};
+            }
+        }
+        return new int[]{-1,-1};
+    }
+    //continue
+    public static int bs(int arr[], int target){
+        int low=0;
+        int high=arr.length-1;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            
+            if(arr[mid]==target){
+                return arr[0];
+            }else if(arr[mid]<target){
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+        }
+        return -1;
+    }
+
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter the size of the array: ");
-        int n= sc.nextInt();
+        // System.out.print("Enter the size of the array: ");
+        // int n= sc.nextInt();
 
-        System.out.println("Enter the elements of the array: ");
-        int arr[]=new int[n];
-        for(int i=0;i<n;i++){
-            arr[i]=sc.nextInt();
-        }
+        // System.out.println("Enter the elements of the array: ");
+        // int arr[]=new int[n];
+        // for(int i=0;i<n;i++){
+        //     arr[i]=sc.nextInt();
+        // }
 
         // //Call to Q1.Find peak element(brute)
         // System.out.println("Peak element is: " + peakElement(arr, n));
@@ -147,9 +177,30 @@ public class BS {
         // int target = sc.nextInt();
         // System.out.println("Element found: " + search(arr, n, target));
 
-        //Call to Q4.Single element in sorted array(brute)
-        System.out.println("Single Element: " + singleElement(arr, n));
-        //Call to Q4.Single element in sorted array(optimal)
-        System.out.println("Single Element: " + singleElement1(arr, n));
+        // //Call to Q4.Single element in sorted array(brute)
+        // System.out.println("Single Element: " + singleElement(arr, n));
+        // //Call to Q4.Single element in sorted array(optimal)
+        // System.out.println("Single Element: " + singleElement1(arr, n));
+
+        System.out.print("Enter number of rows: ");
+        int n = sc.nextInt();
+
+        System.out.print("Enter number of columns: ");
+        int m = sc.nextInt();
+
+        int mat[][] = new int[n][m];
+
+        System.out.println("Enter matrix elements:");
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                mat[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.print("Enter target: ");
+        int target = sc.nextInt();
+        //Call to Q5.Search in 2D matrix - II(better)
+        int[] result = search(mat, n, target);
+        System.out.println("Indices: " + Arrays.toString(result));
     }
 }
