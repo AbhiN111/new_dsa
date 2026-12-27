@@ -85,6 +85,21 @@ public class BS {
         return false;
     }
 
+    //Q4.Single element in sorted array(brute)
+    public static int singleElement(int arr[],int n){
+        if(n==1) return arr[0];
+        for(int i=0;i<n;i++){
+            if(i==0){
+                if(arr[i]!=arr[i+1]) return arr[i];
+            }else if(i==n-1){
+                if(arr[n-1]!=arr[n-2]) return arr[n-1];
+            }else{
+                if(arr[i]!=arr[i+1] && arr[i]!=arr[i-1]) return arr[i];
+            }
+        }
+        return -1;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -105,10 +120,12 @@ public class BS {
         // //Q2.Find minimum in Rotated Sorted Array
         // System.out.println("Minimum element in the rotated array is: " + findMin(arr, n));
 
-        //Cal to Q3.Search in rotated sorted array-II
-        System.out.print("Enter target: ");
-        int target = sc.nextInt();
+        // //Call to Q3.Search in rotated sorted array-II
+        // System.out.print("Enter target: ");
+        // int target = sc.nextInt();
+        // System.out.println("Element found: " + search(arr, n, target));
 
-        System.out.println("Element found: " + search(arr, n, target));
+        //Call to Q4.Single element in sorted array(brute)
+        System.out.println("Single Element: " + singleElement(arr, n));
     }
 }
