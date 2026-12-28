@@ -151,6 +151,22 @@ public class BS {
         return -1;
     }
 
+    //Q5.Search in 2D matrix - II(optimal)
+    public static int[] search1(int mat[][], int n, int m, int target){
+        int row=0;
+        int col=m-1;
+        while(row<n && col>=0){
+            if(mat[row][col]==target){
+                return new int[]{row,col};
+            }else if(mat[row][col]<target){
+                row++;
+            }else{
+                col--;
+            }
+        }
+        return new int[]{-1,-1};
+    }
+
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -202,5 +218,8 @@ public class BS {
         //Call to Q5.Search in 2D matrix - II(better)
         int[] result = search(mat, n, target);
         System.out.println("Indices: " + Arrays.toString(result));
+        //Call to Q5.Search in 2D matrix - II(optimal)
+        int[] result1 = search1(mat, n, m, target);
+        System.out.println("Indices: " + Arrays.toString(result1));
     }
 }
