@@ -81,7 +81,7 @@ public class BSonAns {
         return ans;
     }
 
-    //Q4.Aggressive Cows(brute)
+    //Q3.Aggressive Cows(brute)
     public static boolean canWePlace(int arr[], int dist, int cows) {
         int cntCows = 1;
         int last = arr[0];
@@ -116,6 +116,27 @@ public class BSonAns {
 
         return limit;
     }
+
+    //Q5.Aggressive Cows(optimal)
+    public static int aggressiveCows1(int arr[], int n, int cows) {
+
+        Arrays.sort(arr);
+
+        int low = 1;
+        int high = arr[n - 1] - arr[0];
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            if (canWePlace(arr, mid, cows)) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return high;
+    }
     
     public static void main(String[] args) {
         Scanner  sc= new Scanner(System.in);
@@ -126,7 +147,7 @@ public class BSonAns {
         // System.out.print("Enter the value of m: ");
         // int m = sc.nextInt();
         // System.out.println("Nth root is: "+ nthRoot(n, m));
-        
+
         System.out.print("Enter the size of the array: ");
         int n= sc.nextInt();
 
@@ -147,7 +168,10 @@ public class BSonAns {
         //Q3.Aggresive Cows(brute)
         System.out.println("Enter the number of cows: ");
         int cows=sc.nextInt();
-        System.out.println("Optimal: " + aggressiveCows(arr.clone(), n, cows));
+        System.out.println("Brute: " + aggressiveCows(arr.clone(), n, cows));
+        //Aggresive Cows(optimal)
+        System.out.println("Optimal: " +
+        aggressiveCows1(arr.clone(), n, cows));
     }
     
 }
