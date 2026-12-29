@@ -80,6 +80,42 @@ public class BSonAns {
         }
         return ans;
     }
+
+    //Q4.Aggressive Cows(brute)
+    public static boolean canWePlace(int arr[], int dist, int cows) {
+        int cntCows = 1;
+        int last = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] - last >= dist) {
+                cntCows++;
+                last = arr[i];
+            }
+
+            if (cntCows >= cows) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    // Continue
+    public static int aggressiveCows(int arr[], int n, int cows) {
+
+        Arrays.sort(arr);
+
+        int limit = arr[n - 1] - arr[0];
+
+        for (int i = 1; i <= limit; i++) {
+            if (canWePlace(arr, i, cows)) {
+                continue;
+            } else {
+                return i - 1;
+            }
+        }
+
+        return limit;
+    }
     
     public static void main(String[] args) {
         Scanner  sc= new Scanner(System.in);
@@ -90,8 +126,7 @@ public class BSonAns {
         // System.out.print("Enter the value of m: ");
         // int m = sc.nextInt();
         // System.out.println("Nth root is: "+ nthRoot(n, m));
-
-        //Call to Q2. Koko eating bananas
+        
         System.out.print("Enter the size of the array: ");
         int n= sc.nextInt();
 
@@ -101,12 +136,18 @@ public class BSonAns {
             arr[i]=sc.nextInt();
         }
 
-        System.out.println("Enter the value of h: ");
-        int h = sc.nextInt();
-        //Call to Q2.Koko eating bananas(better)
-        System.out.println("Minimum eating speed: " + kokoBanana(arr, n, h));
-        //Call to Q2.Koko eating bananas(optimal)
-        System.out.println("Minimum eating speed: " + kokoBanana1(arr, n, h));
+        //Call to Q2. Koko eating bananas
+        // System.out.println("Enter the value of h: ");
+        // int h = sc.nextInt();
+        // //Call to Q2.Koko eating bananas(better)
+        // System.out.println("Minimum eating speed: " + kokoBanana(arr, n, h));
+        // //Call to Q2.Koko eating bananas(optimal)
+        // System.out.println("Minimum eating speed: " + kokoBanana1(arr, n, h));
+
+        //Q3.Aggresive Cows(brute)
+        System.out.println("Enter the number of cows: ");
+        int cows=sc.nextInt();
+        System.out.println("Optimal: " + aggressiveCows(arr.clone(), n, cows));
     }
     
 }
