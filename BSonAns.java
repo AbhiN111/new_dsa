@@ -30,30 +30,55 @@ public class BSonAns {
     //Q2.Koko eating bananas(better)
     public static long count(int arr[], int speed, int n) {
         long totalHrs = 0;
+
         for (int i = 0; i < n; i++) {
             totalHrs += (arr[i] - 1) / speed + 1;
         }
+
         return totalHrs;
     }
     //continue
-    public static int max(int arr[], int n) {
-        int maxi = 0;
+    public static long max(int arr[], int n) {
+        long maxi = 0;
+
         for (int i = 0; i < n; i++) {
             if (arr[i] > maxi) {
                 maxi = arr[i];
             }
         }
+
         return maxi;
     }
     //continue
-    public static int kokoBanana(int arr[], int n, int h) {
-        int maxi = max(arr, n);
+    public static long kokoBanana(int arr[], int n, int h) {
+        long maxi = max(arr, n);
         for (int speed = 1; speed <= maxi; speed++) {
             if (count(arr, speed, n) <= h) {
                 return speed;
             }
         }
         return -1;
+    }
+
+    //Q2.Koko eating bananas(optimal)
+    public static long kokoBanana1(int arr[], int n, int h) {
+        long low = 1;
+        long high = max(arr, n);
+        long ans = 0;
+
+        while (low <= high) {
+            long mid = (low + high) / 2;
+
+            long totalHrs = count(arr, (int) mid, n);
+
+            if (totalHrs <= h) {
+                ans = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return ans;
     }
     
     public static void main(String[] args) {
@@ -78,8 +103,10 @@ public class BSonAns {
 
         System.out.println("Enter the value of h: ");
         int h = sc.nextInt();
-
+        //Call to Q2.Koko eating bananas(better)
         System.out.println("Minimum eating speed: " + kokoBanana(arr, n, h));
+        //Call to Q2.Koko eating bananas(optimal)
+        System.out.println("Minimum eating speed: " + kokoBanana1(arr, n, h));
     }
     
 }
