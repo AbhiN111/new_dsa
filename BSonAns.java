@@ -126,7 +126,7 @@ public class BSonAns {
         int high = arr[n - 1] - arr[0];
 
         while (low <= high) {
-            int mid = low + (high - low) / 2;
+            int mid = (low+high) / 2;
 
             if (canWePlace(arr, mid, cows)) {
                 low = mid + 1;
@@ -170,8 +170,7 @@ public class BSonAns {
         int cows=sc.nextInt();
         System.out.println("Brute: " + aggressiveCows(arr.clone(), n, cows));
         //Aggresive Cows(optimal)
-        System.out.println("Optimal: " +
-        aggressiveCows1(arr.clone(), n, cows));
+        System.out.println("Optimal: " + aggressiveCows1(arr.clone(), n, cows));
     }
     
 }
