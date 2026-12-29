@@ -167,6 +167,39 @@ public class BS {
         return new int[]{-1,-1};
     }
 
+    //Q6.Find Peak Element - II
+    public static int[] findPeak(int mat[][], int n, int m){
+        int low=0;
+        int high =m-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            int row=max(mat, n, m, mid);
+            int left= mid-1 >= 0 ? mat[row][mid-1] : -1;
+            int right= mid+1 < m ? mat[row][mid+1] : -1;
+            if(mat[row][mid]>left && mat[row][mid]>right){
+                return new int[]{row, mid};
+            }else if(mat[row][mid]<left){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        return new int[]{-1,-1};
+    }
+    //continue
+    public static int max(int mat[][], int n, int m, int col) {
+        int maxValue = -1;
+        int index = -1;
+
+        for (int i = 0; i < n; i++) {
+            if (mat[i][col] > maxValue) {
+                maxValue = mat[i][col];
+                index = i;
+            }
+        }
+        return index;
+    }
+
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -213,13 +246,17 @@ public class BS {
             }
         }
 
-        System.out.print("Enter target: ");
-        int target = sc.nextInt();
-        //Call to Q5.Search in 2D matrix - II(better)
-        int[] result = search(mat, n, target);
-        System.out.println("Indices: " + Arrays.toString(result));
-        //Call to Q5.Search in 2D matrix - II(optimal)
-        int[] result1 = search1(mat, n, m, target);
-        System.out.println("Indices: " + Arrays.toString(result1));
+        // System.out.print("Enter target: ");
+        // int target = sc.nextInt();
+        // //Call to Q5.Search in 2D matrix - II(better)
+        // int[] result = search(mat, n, target);
+        // System.out.println("Indices: " + Arrays.toString(result));
+        // //Call to Q5.Search in 2D matrix - II(optimal)
+        // int[] result1 = search1(mat, n, m, target);
+        // System.out.println("Indices: " + Arrays.toString(result1));
+
+        //Call to Q6.
+        int ans[] = findPeak(mat, n, m);
+        System.out.println("Peak Element Index: [" + ans[0] + ", " + ans[1] + "]");
     }
 }
