@@ -198,6 +198,63 @@ public class BSonAns {
         Collections.sort(ls);
         return ls.get((r*c)/2);
     }
+
+    // Q5. Matrix Median (optimal)
+    public static int upperBound(int arr[], int x, int m) {
+        int low = 0;
+        int high = m - 1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            if (arr[mid] <= x) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return low;
+    }
+
+    // Continue
+    public static int countSmallEqual(int mat[][], int n, int m, int x) {
+        int cnt = 0;
+
+        for (int i = 0; i < n; i++) {
+            cnt += upperBound(mat[i], x, m);
+        }
+
+        return cnt;
+    }
+
+    // Continue
+    public static int matrixMedian(int mat[][], int n, int m) {
+
+        int low = Integer.MAX_VALUE;
+        int high = Integer.MIN_VALUE;
+
+        for (int i = 0; i < n; i++) {
+            low = Math.min(low, mat[i][0]);
+            high = Math.max(high, mat[i][m - 1]);
+        }
+
+        int req = (n * m) / 2;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            int smallEqual = countSmallEqual(mat, n, m, mid);
+
+            if (smallEqual <= req) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return low;
+    }
     
     public static void main(String[] args) {
         Scanner  sc= new Scanner(System.in);
@@ -253,6 +310,8 @@ public class BSonAns {
         }
         //Q5.Matrix Median(brute)
         System.out.println("Median of matrix is: "+ MM(mat, r, c));
+        //Q5.Matrix Median(optimal)
+        System.out.println("Median of matrix is: "+ matrixMedian(mat, r, c));
 
     }
     
