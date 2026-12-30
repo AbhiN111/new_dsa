@@ -137,6 +137,55 @@ public class BSonAns {
 
         return high;
     }
+
+    //Q4.Book Allocation Problem
+    public static int arraySum(int arr[], int n){
+        int total=0;
+        for(int i =0;i<n;i++){
+            total+=arr[i];
+        }
+        return total;
+    }
+    //continue
+    public static boolean allocationIsPossible(int arr[], int n, int k, int pages){
+        int students=1;
+        int pagesStudent=0;
+
+        for(int i=0;i<n;i++){
+            if (pagesStudent + arr[i] <= pages) {
+                pagesStudent += arr[i];
+            } else {
+                students++;
+                pagesStudent = arr[i];
+            }
+
+            if (students > k) {
+                return false;
+            }
+        }
+        return true;
+    }
+    //continue
+    public static int bookAllocation(int arr[], int n, int k){
+        if (k > n) {
+            return -1;
+        }
+
+        int low=arr[0];
+        int high=arraySum(arr, n);
+        int res=-1;
+        
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(allocationIsPossible(arr, n, k, mid)==true){
+                res=mid;
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        return res;
+    }
     
     public static void main(String[] args) {
         Scanner  sc= new Scanner(System.in);
@@ -165,12 +214,17 @@ public class BSonAns {
         // //Call to Q2.Koko eating bananas(optimal)
         // System.out.println("Minimum eating speed: " + kokoBanana1(arr, n, h));
 
-        //Q3.Aggresive Cows(brute)
-        System.out.println("Enter the number of cows: ");
-        int cows=sc.nextInt();
-        System.out.println("Brute: " + aggressiveCows(arr.clone(), n, cows));
-        //Aggresive Cows(optimal)
-        System.out.println("Optimal: " + aggressiveCows1(arr.clone(), n, cows));
+        // //Q3.Aggresive Cows(brute)
+        // System.out.print("Enter the number of cows: ");
+        // int cows=sc.nextInt();
+        // System.out.print("Brute: " + aggressiveCows(arr.clone(), n, cows));
+        // //Aggresive Cows(optimal)
+        // System.out.println("Optimal: " + aggressiveCows1(arr.clone(), n, cows));
+
+        //Q4.Book Allocation Problem
+        System.out.print("Enter the value of k: ");
+        int k = sc.nextInt();
+        System.out.println("Solutoin is: "+bookAllocation(arr, n, k));
     }
     
 }
