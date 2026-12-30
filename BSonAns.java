@@ -186,6 +186,18 @@ public class BSonAns {
         }
         return res;
     }
+
+    //Q5.Matrix Median(brute)
+    public static int MM(int mat[][], int r,int c){
+        List<Integer> ls= new ArrayList<>();
+        for(int i=0;i<r;i++){
+            for(int j=0;j<c;j++){
+                ls.add(mat[i][j]);
+            }
+        }
+        Collections.sort(ls);
+        return ls.get((r*c)/2);
+    }
     
     public static void main(String[] args) {
         Scanner  sc= new Scanner(System.in);
@@ -197,14 +209,14 @@ public class BSonAns {
         // int m = sc.nextInt();
         // System.out.println("Nth root is: "+ nthRoot(n, m));
 
-        System.out.print("Enter the size of the array: ");
-        int n= sc.nextInt();
+        // System.out.print("Enter the size of the array: ");
+        // int n= sc.nextInt();
 
-        System.out.println("Enter the elements of the array: ");
-        int arr[]=new int[n];
-        for(int i=0;i<n;i++){
-            arr[i]=sc.nextInt();
-        }
+        // System.out.println("Enter the elements of the array: ");
+        // int arr[]=new int[n];
+        // for(int i=0;i<n;i++){
+        //     arr[i]=sc.nextInt();
+        // }
 
         //Call to Q2. Koko eating bananas
         // System.out.println("Enter the value of h: ");
@@ -221,10 +233,27 @@ public class BSonAns {
         // //Aggresive Cows(optimal)
         // System.out.println("Optimal: " + aggressiveCows1(arr.clone(), n, cows));
 
-        //Q4.Book Allocation Problem
-        System.out.print("Enter the value of k: ");
-        int k = sc.nextInt();
-        System.out.println("Solutoin is: "+bookAllocation(arr, n, k));
+        // //Q4.Book Allocation Problem
+        // System.out.print("Enter the value of k: ");
+        // int k = sc.nextInt();
+        // System.out.println("Solutoin is: "+bookAllocation(arr, n, k));
+
+        
+        System.out.print("Enter the number of rows: ");
+        int r= sc.nextInt();
+        System.out.print("Enter the number of coloums: ");
+        int c=sc.nextInt();
+        int mat[][] = new int[r][c];
+
+        System.out.println("Enter matrix elements:");
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                mat[i][j] = sc.nextInt();
+            }
+        }
+        //Q5.Matrix Median(brute)
+        System.out.println("Median of matrix is: "+ MM(mat, r, c));
+
     }
     
 }
