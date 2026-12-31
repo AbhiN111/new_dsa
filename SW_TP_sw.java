@@ -64,17 +64,51 @@ public class SW_TP_sw {
         return maxLen;
     }
 
+    //Q2.Maximum Points You Can Obtain from Cards
+    public static int maxScore(int[] cardPoints, int k, int n){
+        int lSum=0;
+        int rSum=0;
+        int maxSum=0;
+
+        for(int i=0;i<k;i++){
+            lSum=lSum+cardPoints[i];
+            maxSum=lSum;
+        }
+
+        int rightInd=n-1;
+        for(int i=k-1;i>=0;i--){
+            lSum=lSum-cardPoints[i];
+            rSum=rSum+cardPoints[rightInd];
+            rightInd=rightInd-1;
+
+            maxSum=Math.max(maxSum,lSum+rSum);
+        }
+        return maxSum;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Enter the string: ");
-        String s=sc.next();
+        // System.out.println("Enter the string: ");
+        // String s=sc.next();
 
-        //Call to //Q1.Longest Substring Without Repeating Character(brute)
-        System.out.println("Maximum substring length: " + lengthOfLongestSubstring(s));
-        //Call to //Q1.Longest Substring Without Repeating Character(better)
-        System.out.println("Maximum substring length: " + lengthOfLongestSubstring1(s));
-        //Call to //Q1.Longest Substring Without Repeating Character(optimal)
-        System.out.println("Maximum substring length: " + lengthOfLongestSubstring2(s));
+        // //Call to //Q1.Longest Substring Without Repeating Character(brute)
+        // System.out.println("Maximum substring length: " + lengthOfLongestSubstring(s));
+        // //Call to //Q1.Longest Substring Without Repeating Character(better)
+        // System.out.println("Maximum substring length: " + lengthOfLongestSubstring1(s));
+        // //Call to //Q1.Longest Substring Without Repeating Character(optimal)
+        // System.out.println("Maximum substring length: " + lengthOfLongestSubstring2(s));
+
+        //Call to Q2.Maximum Points You Can Obtain from Cards
+        System.out.print("Enter the size of the array: ");
+        int n=sc.nextInt();
+        System.out.print("Enter the elements in the array: ");
+        int cardPoints[]=new int[n];
+        for(int i=0;i<n;i++){
+            cardPoints[i]=sc.nextInt();
+        }
+        System.out.println("Enter the value of k: ");
+        int k = sc.nextInt();
+        System.out.println("Maximum points: " + maxScore(cardPoints, k, n));
     }
 }
