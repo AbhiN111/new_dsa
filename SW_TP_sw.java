@@ -233,6 +233,25 @@ public class SW_TP_sw {
         return maxLen;
     }
 
+    //Q5.Longest Substring With At Most K Distinct Characters(brute)
+    public static int kDistinctChar(String s, int k, int n){
+        int maxLen=0;
+        HashMap<Character, Integer> mpp=new HashMap<>();
+
+        for(int i =0;i<n;i++){
+            mpp.clear();
+            for(int j=i;j<n;j++){
+                mpp.put(s.charAt(j), mpp.getOrDefault(s.charAt(j), 0) + 1);
+                if(mpp.size()<=k){
+                    maxLen=Math.max(maxLen,j-i+1); 
+                }else{
+                    break;
+                }
+            }
+        }
+        return maxLen;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -283,10 +302,13 @@ public class SW_TP_sw {
 
         int n = s.length();
 
-        System.out.println("Maximum length: " + characterReplacement(s, k, n));
-        //Call to Q4.Longest Repeating Character Replacement(better)
-        System.out.println("Maximum length: " + characterReplacement1(s, n, k));
-        //Call to Q4.Longest Repeating Character Replacement(optimal)
-        System.out.println("Maximum length: " + characterReplacement2(s, n, k));
+        // System.out.println("Maximum length: " + characterReplacement(s, k, n));
+        // //Call to Q4.Longest Repeating Character Replacement(better)
+        // System.out.println("Maximum length: " + characterReplacement1(s, n, k));
+        // //Call to Q4.Longest Repeating Character Replacement(optimal)
+        // System.out.println("Maximum length: " + characterReplacement2(s, n, k));
+
+        //Call to Q5.Longest Substring With At Most K Distinct Characters(brute)
+        System.out.println("Maximum length with k distinct characters: " + kDistinctChar(s, k, n));
     }
 }
