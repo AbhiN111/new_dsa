@@ -132,6 +132,29 @@ public class SW_TP_sw {
         return maxLen;
     }
 
+    //Q3.Max Consecutive Ones III(optimal)
+    public static int maxConsecutiveOnes2(int arr[], int n, int k){
+        int maxLen=0;
+        int l=0;
+        int r=0;
+        int zeros=0;
+        while(r<n){
+            if(arr[r]==0){
+                zeros++;
+            }
+            if(zeros>k){
+                zeros--;
+            }
+            l++;
+            if(zeros<=k){
+                int len=r-l+1;
+                maxLen=Math.max(len,maxLen);
+            }
+            r++;
+        }
+        return maxLen;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -168,7 +191,9 @@ public class SW_TP_sw {
         System.out.print("enter the value of k: ");
         int k =sc.nextInt();
         System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes(arr, n, k));
-        //Call to Q3.
+        //Call to Q3.Max Consecutive Ones III(better)
+        System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes1(arr, n, k));
+        //Call to Q3.Max Consecutive Ones III(optimal)
         System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes1(arr, n, k));
     }
 }
