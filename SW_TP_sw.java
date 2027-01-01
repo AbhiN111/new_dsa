@@ -86,6 +86,26 @@ public class SW_TP_sw {
         return maxSum;
     }
 
+    //Q3.Max Consecutive Ones III(brute)
+    public static int maxConsecutiveOnes(int arr[], int n, int k){
+        int maxLen=0;
+        for(int i=0;i<n;i++){
+            int zeros=0;
+            for(int j=i;j<n;j++){
+                if(arr[j]==0){
+                    zeros++;
+                }
+                if(zeros<=k){
+                    int len=j-i+1;
+                    maxLen=Math.max(len,maxLen);
+                }else{
+                    break;
+                }
+            }
+        }
+        return maxLen;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -99,16 +119,28 @@ public class SW_TP_sw {
         // //Call to //Q1.Longest Substring Without Repeating Character(optimal)
         // System.out.println("Maximum substring length: " + lengthOfLongestSubstring2(s));
 
-        //Call to Q2.Maximum Points You Can Obtain from Cards
+        // //Call to Q2.Maximum Points You Can Obtain from Cards
+        // System.out.print("Enter the size of the array: ");
+        // int n=sc.nextInt();
+        // System.out.print("Enter the elements in the array: ");
+        // int cardPoints[]=new int[n];
+        // for(int i=0;i<n;i++){
+        //     cardPoints[i]=sc.nextInt();
+        // }
+        // System.out.println("Enter the value of k: ");
+        // int k = sc.nextInt();
+        // System.out.println("Maximum points: " + maxScore(cardPoints, k, n));
+
+        //Call to Q3.Max Consecutive Ones III(brute)
         System.out.print("Enter the size of the array: ");
         int n=sc.nextInt();
         System.out.print("Enter the elements in the array: ");
-        int cardPoints[]=new int[n];
+        int arr[]= new int[n];
         for(int i=0;i<n;i++){
-            cardPoints[i]=sc.nextInt();
+            arr[i]=sc.nextInt();
         }
-        System.out.println("Enter the value of k: ");
-        int k = sc.nextInt();
-        System.out.println("Maximum points: " + maxScore(cardPoints, k, n));
+        System.out.print("enter the value of k: ");
+        int k =sc.nextInt();
+        System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes(arr, n, k));
     }
 }
