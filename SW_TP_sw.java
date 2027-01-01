@@ -155,6 +155,27 @@ public class SW_TP_sw {
         return maxLen;
     }
 
+    //Q4.Longest Repeating Character Replacement(brute)
+    public static int characterReplacement(String s, int k, int n){
+        int maxLen=0;
+        for(int i=0;i<n;i++){
+            int hash[]=new int [26];
+            int maxf=0;
+
+            for(int j=i;j<n;j++){
+                hash[s.charAt(j)-'A']++;
+                maxf=Math.max(maxf, hash[s.charAt(j)-'A']);
+                int changes=(j-i+1)-maxf;
+                if(changes<=k){
+                    maxLen=Math.max(maxLen,j-i+1);
+                }else{
+                    break;
+                }
+            }
+        }
+        return maxLen;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -180,20 +201,33 @@ public class SW_TP_sw {
         // int k = sc.nextInt();
         // System.out.println("Maximum points: " + maxScore(cardPoints, k, n));
 
-        //Call to Q3.Max Consecutive Ones III(brute)
-        System.out.print("Enter the size of the array: ");
-        int n=sc.nextInt();
-        System.out.print("Enter the elements in the array: ");
-        int arr[]= new int[n];
-        for(int i=0;i<n;i++){
-            arr[i]=sc.nextInt();
-        }
-        System.out.print("enter the value of k: ");
-        int k =sc.nextInt();
-        System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes(arr, n, k));
-        //Call to Q3.Max Consecutive Ones III(better)
-        System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes1(arr, n, k));
-        //Call to Q3.Max Consecutive Ones III(optimal)
-        System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes1(arr, n, k));
+        // //Call to Q3.Max Consecutive Ones III(brute)
+        // System.out.print("Enter the size of the array: ");
+        // int n=sc.nextInt();
+        // System.out.print("Enter the elements in the array: ");
+        // int arr[]= new int[n];
+        // for(int i=0;i<n;i++){
+        //     arr[i]=sc.nextInt();
+        // }
+        // System.out.print("enter the value of k: ");
+        // int k =sc.nextInt();
+        // System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes(arr, n, k));
+        // //Call to Q3.Max Consecutive Ones III(better)
+        // System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes1(arr, n, k));
+        // //Call to Q3.Max Consecutive Ones III(optimal)
+        // System.out.println("Maximum consecutive length is: " + maxConsecutiveOnes1(arr, n, k));
+
+        //Call to Q4.Longest Repeating Character Replacement(brute)
+        System.out.print("Enter the string: ");
+        String s = sc.nextLine();
+
+        System.out.print("Enter the value of k: ");
+        int k = sc.nextInt();
+
+        int n = s.length();
+
+        int result = characterReplacement(s, k, n);
+
+        System.out.println("Maximum length: " + result);
     }
 }
